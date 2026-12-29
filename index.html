@@ -983,6 +983,15 @@ footer span{font-size:11px;font-weight:400;color:rgba(255,255,255,.28)}
   footer{flex-direction:column;gap:6px}
 }
 @media(max-width:520px){.svc-grid{grid-template-columns:1fr}.feat-row{grid-template-columns:1fr 1fr}}
+@media(min-width:861px) and (max-width:1120px){.nav-links{gap:11px}.nav-links a{font-size:12px}}
+#showreels{background:#f6f6f8;scroll-margin-top:56px}
+.reels-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:38px}
+.reels-grid figure{margin:0}
+.reels-grid video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111;border:3px solid #191919;border-radius:20px;box-shadow:0 9px 22px #0001;cursor:pointer}
+.reels-grid figcaption{display:flex;justify-content:space-between;align-items:center;margin:14px 2px;font-size:14px;font-weight:600;color:#181818}
+.reels-grid time{font-weight:400;color:#636367;font-size:12px}
+@media(max-width:980px){.reels-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){.reels-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 16px}.reels-grid figure{flex:0 0 min(76vw,320px);scroll-snap-align:start}#showreels{padding:65px 0}}
 </style>
 </head>
 <body>
@@ -998,6 +1007,7 @@ footer span{font-size:11px;font-weight:400;color:rgba(255,255,255,.28)}
     <li><a href="#skills">Skills</a></li>
     <li><a href="#ai">AI Tools</a></li>
     <li><a href="#work">Work</a></li>
+    <li><a href="#showreels">Showreels</a></li>
     <li><a href="#reviews">Reviews</a></li>
     <li><a href="#exp">Experience</a></li>
     <li><a href="#edu">Education</a></li>
@@ -1523,6 +1533,43 @@ footer span{font-size:11px;font-weight:400;color:rgba(255,255,255,.28)}
 </section>
 
 <!-- REVIEWS -->
+<section id="showreels" class="sec" aria-labelledby="reel-heading">
+  <div class="cntw">
+    <div class="lbl">Video editing &amp; motion graphics</div>
+    <h2 class="h2" id="reel-heading">Showreels.</h2>
+    <div class="reels-grid">
+      <figure>
+        <video playsinline controls preload="none" poster="fluxxwave-01.jpg" src="fluxxwave-01.mp4" aria-label="Fluxxwave 01"><a href="fluxxwave-01.mp4">Watch Fluxxwave 01</a></video>
+        <figcaption>Fluxxwave 01<time>1:54</time></figcaption>
+      </figure>
+      <figure>
+        <video playsinline controls preload="none" poster="fluxxwave-02.jpg" src="fluxxwave-02.mp4" aria-label="Fluxxwave 02"><a href="fluxxwave-02.mp4">Watch Fluxxwave 02</a></video>
+        <figcaption>Fluxxwave 02<time>1:44</time></figcaption>
+      </figure>
+      <figure>
+        <video playsinline controls preload="none" poster="beaver-02.jpg" src="beaver-02.mp4" aria-label="Beaver 02"><a href="beaver-02.mp4">Watch Beaver 02</a></video>
+        <figcaption>Beaver 02<time>0:51</time></figcaption>
+      </figure>
+      <figure>
+        <video playsinline controls preload="none" poster="beaver-03.jpg" src="beaver-03.mp4" aria-label="Beaver 03"><a href="beaver-03.mp4">Watch Beaver 03</a></video>
+        <figcaption>Beaver 03<time>1:49</time></figcaption>
+      </figure>
+      <figure>
+        <video playsinline controls preload="none" poster="beaver-04.jpg" src="beaver-04.mp4" aria-label="Beaver 04"><a href="beaver-04.mp4">Watch Beaver 04</a></video>
+        <figcaption>Beaver 04<time>1:49</time></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<script>
+document.querySelectorAll('#showreels video').forEach(player => {
+  player.addEventListener('play', () => {
+    document.querySelectorAll('#showreels video').forEach(other => {
+      if (other !== player) other.pause();
+    });
+  });
+});
+</script>
 <section class="rev-sec" id="reviews">
   <div class="cnt">
     <div class="lbl" data-r="u">Client Reviews</div>
